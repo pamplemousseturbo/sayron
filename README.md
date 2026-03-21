@@ -1,2 +1,0 @@
-# sayron
-student monitoring software

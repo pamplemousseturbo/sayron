@@ -44,3 +44,20 @@ any use of sayron outside of its intended educational purpose is done entirely a
 ## contribution
 
 contributions are welcome. please ensure that any additions align with the ethical and educational goals of the project.
+
+## build
+
+the repository now includes a minimal qt widgets starter application built with cmake.
+
+requirements:
+
+- cmake 3.21+
+- qt 5 or qt 6 with the widgets module installed
+- a c++17-capable compiler
+
+example:
+
+```powershell
+cmake -S . -B build
+cmake --build build
+```

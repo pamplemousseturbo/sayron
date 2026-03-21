@@ -1,16 +1,21 @@
 #pragma once
 
-#include <QWidget>
-#include <QLabel>
+#include <QFrame>
+
 #include "../models/ClientInfo.h"
 
-class ClientWidget : public QWidget {
+class QLabel;
+class QMouseEvent;
+class QWidget;
+
+class ClientWidget : public QFrame {
     Q_OBJECT
 public:
     explicit ClientWidget(const ClientInfo& info, QWidget* parent = nullptr);
-    
+
     void updateInfo(const ClientInfo& info);
     QString getClientId() const;
+    const ClientInfo& clientInfo() const;
     void setSelected(bool selected);
 
 protected:
@@ -22,10 +27,12 @@ signals:
 private:
     void setupUi();
     void updateStyle();
-    
+
     ClientInfo m_info;
     bool m_selected = false;
-    QLabel* m_nameLabel;
-    QLabel* m_ipLabel;
-    QWidget* m_previewWidget;
+    QLabel* m_nameLabel = nullptr;
+    QLabel* m_ipLabel = nullptr;
+    QLabel* m_statusLabel = nullptr;
+    QLabel* m_previewLabel = nullptr;
+    QWidget* m_previewWidget = nullptr;
 };
